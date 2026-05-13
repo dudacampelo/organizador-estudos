@@ -1,4 +1,18 @@
+import requests
+import urllib3
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 tarefas = []
+def buscar_frase():
+    resposta = requests.get(
+    "https://api.quotable.io/random",
+    verify=False
+)
+    if resposta.status_code == 200:
+        dados = resposta.json()
+        return dados["content"]
+
+    return "Não foi possível carregar frase."
 
 def adicionar_tarefa(nome, prioridade):
     tarefa = {"nome": nome, "prioridade": prioridade}
@@ -19,7 +33,8 @@ def main():
         print("1 - Adicionar tarefa")
         print("2 - Listar tarefas")
         print("3 - Remover tarefa")
-        print("4 - Sair")
+        print("4 - Ver frase motivacional")
+        print("5 - Sair")
 
         opcao = input("Escolha: ")
 
@@ -37,6 +52,10 @@ def main():
             remover_tarefa(indice)
 
         elif opcao == "4":
+            frase = buscar_frase()
+            print(f"\nFrase motivacional: {frase}")
+
+        elif opcao == "5":
             break
 
 if __name__ == "__main__":
