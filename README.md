@@ -28,3 +28,14 @@ pytest
 
 ## Autor
 Maria Eduarda Almeida Campelo
+
+## Deploy
+
+Aplicação CLI executada localmente utilizando Python.
+
+### Como executar
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/dudacampelo/organizador-estudos.git
